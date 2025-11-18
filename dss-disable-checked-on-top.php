@@ -12,7 +12,7 @@
  * Plugin URI: https://github.com/dss-web/dss-disable-checked-on-top
  * GitHub Plugin URI: https://github.com/dss-web/dss-disable-checked-on-top
  * Description: On the post edit screen, disable "checked on top" for selected categories.
- * Version:     0.0.2
+ * Version:     0.0.3
  * Author:      Per Soderlind
  * Author URI:  https://soderlind.no
  * Text Domain: dss-disable-checked-on-top
@@ -29,8 +29,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_filter(
 	'wp_terms_checklist_args',
 	function ( $args ) {
-
-		$args['checked_ontop'] = false;
+        if ( isset( $args['taxonomy'] ) && 'category' === $args['taxonomy'] ) {
+            $args['checked_ontop'] = false;
+        }
 		return $args;
 
 	}
